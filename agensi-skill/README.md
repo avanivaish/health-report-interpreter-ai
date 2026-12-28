@@ -38,3 +38,6 @@ There is no automatic text-to-structured-findings parser in this draft. The host
 
 ## Packaging
 Agensi-specific format, licensing and publishing requirements are not confirmed. Review those requirements and medical/privacy safeguards before publishing. Use only synthetic data for demonstrations.
+
+## Conservative text parsing
+`parse_findings(text)` accepts simple rows such as `Synthetic marker  5.2  mg/dL  3 - 7` (two or more spaces between columns). It returns unverified candidates and warnings for unrecognized lines. The host must obtain explicit user confirmation before setting `verified=True` and calling validation or insights. Unsupported formats, qualitative results, and complex tables require manual review. A parsed subset is not a complete report interpretation.
