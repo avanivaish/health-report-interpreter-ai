@@ -26,6 +26,9 @@ def validate_report(findings):
         unit = item.get("unit")
         ref = item.get("reference_range")
         base = {"name": name, "value": item.get("value"), "unit": unit}
+        if item.get("verified") is False:
+            results.append({**base, "status": "unassessable", "reason": "Candidate requires user verification"})
+            continue
         if not isinstance(name, str) or not name.strip() or value is None or not isinstance(unit, str) or not unit.strip():
             results.append({**base, "status": "unassessable", "reason": "Missing name, numeric value, or unit"})
             continue
