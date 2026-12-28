@@ -11,6 +11,8 @@ class ParsingTests(unittest.TestCase):
         item = result["findings"][0]
         self.assertFalse(item["verified"])
         self.assertTrue(result["requires_user_verification"])
+        self.assertEqual(validate_report([item])[0]["status"], "unassessable")
+        item = {**item, "verified": True}
         self.assertEqual(validate_report([item])[0]["status"], "within_supplied_range")
         self.assertIn("within", generate_insights([item])["findings"][0])
 
