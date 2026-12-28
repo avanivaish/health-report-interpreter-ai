@@ -25,3 +25,6 @@ Do not transmit identifiable report data to external services without explicit a
 - Educational disclaimer
 
 Follow references/medical_safety.md and references/privacy_guidelines.md when available.
+
+## Candidate parsing
+The local parser recognizes only simple numeric rows separated by multiple spaces. Candidates are unverified. Ask the user to confirm names, values, units and ranges against the original report before setting verified to true. Do not silently confirm candidates. Unsupported lines require manual review; never claim a report was fully parsed.
